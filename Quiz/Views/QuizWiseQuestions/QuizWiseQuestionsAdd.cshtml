@@ -1,0 +1,84 @@
+﻿@model Quiz.Models.Mquizwisequestion
+<main id="main" class="main">
+
+    <div class="pagetitle">
+        <h1>Add Quiz Wise Question</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Dashbord</a></li>
+                <li class="breadcrumb-item"><a asp-action="QuizWiseQuestionsList" asp-controller="QuizWiseQuestions">Quiz Wise Questions </a></li>
+                <li class="breadcrumb-item active">Add Quiz Wise Question</li>
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Add Quiz Wise Question</h5><hr/>
+                        <form asp-action="QuizWiseQuestionAddEdit" asp-controller="QuizWiseQuestions">
+                            <input type="hidden" asp-for="QuizWiseQuestionsID" />
+                            <div class="row mb-3">
+                                <div class="col-lg-2">
+                                    <label style="color: red;">*</label>
+                                    <span>Quiz Name</span>
+                                </div>
+                                <div class="col-lg-10">
+                                    <select class="form-control" asp-for="QuizName" asp-items="@(new SelectList(ViewBag.quizList, "QuizID", "QuizName"))">
+                                        <option value="">Select User</option>
+                                    </select>
+                                    <span asp-validation-for="QuizName" class="text-danger"></span>
+
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-2">
+                                    <label style="color: red;">*</label>
+                                    <span>EnterdQuestions</span>
+                                </div>
+                                <div class="col-lg-10">
+                                    <select class="form-control" asp-for="QuestionText" asp-items="@(new SelectList(ViewBag.questionList, "QuestionID", "QuestionText"))">
+                                        <option value="">Select User</option>
+                                    </select>
+                                    <span asp-validation-for="QuestionText" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-lg-2">
+                                    <label style="color: red;">*</label>
+                                    <span>UserName</span>
+                                </div>
+                                <div class="col-lg-10">
+                                    <select class="form-control" asp-for="UserName" asp-items="@(new SelectList(ViewBag.UserList, "UserID", "UserName"))">
+                                        <option value="">Select User</option>
+                                    </select>
+                                    <span asp-validation-for="UserName" class="text-danger"></span>
+                                    @* <span style="color: red;">QuizName is required.</span> *@
+                                </div>
+                            </div>
+
+
+                            <div class="button-group">
+                                <div class="col-sm-8">
+                                    <button type="submit" class="btn btn-success">Save</button>
+                                    <a type="" class="btn btn-danger" asp-action="QuizWiseQuestionsList" asp-controller="QuizWiseQuestions">Cancel</a>
+                                </div>
+                            </div>
+
+                        </form>
+
+                       
+                       
+                    
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+       
+    </section>
+
+</main><!-- End #main -->  quiz add

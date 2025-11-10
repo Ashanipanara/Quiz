@@ -1,0 +1,160 @@
+﻿@using System.Data
+<main id="main" class="main">
+
+    <div class="pagetitle">
+        <h1>Question List</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Question">Question</a></li>
+
+                <li class="breadcrumb-item"><a asp-action="QuestionList" asp-controller="Question">Question List</a></li>
+
+                @* <li class="breadcrumb-item active">Data</li> *@
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+
+                        <h5 class="card-title">Search</h5>
+
+                        <!-- Horizontal Form -->
+                        <form>
+
+                            <div class="row mb-4">
+                                <div class="col-lg-4">
+                                    <label for="dropdown" class=" col-form-label">QuestionLevel </label>
+                                   
+
+                                        <select id="dropdown" class="form-control" name="dropdown">
+                                            <option placeholder="select Correct Option">select Level</option>
+                                            <option value="sentence1">Easy</option>
+                                            <option value="sentence2">Moderate</option>
+                                            <option value="sentence3">Hard</option>
+
+                                        </select>
+                                    </div>
+                                   
+                                <div class="col-lg-4">
+                                    <label for="inputText" class="col-form-label">Question</label>
+                                    <input type="text" class="form-control" id="inputText">
+                                </div>
+                                <div class="col-lg-4">
+                                    <label for="inputText" class="col-form-label">Min Marks</label>
+                                    <input type="text" class="form-control" id="inputText">
+                                </div>
+                                <div class="col-lg-4">
+                                    <label for="inputText" class="col-form-label">Max Marks</label>
+                                    <input type="text" class="form-control" id="inputText">
+                                </div>
+
+                                
+                            </div>
+                            <div class="button-group">
+                                <button type="submit" style="background-color: #218838; border: #218838; height: 30px; width: 70px; color: aliceblue; border-radius: 5px;">Search</button>
+                                <button type="button" style="background-color:red; border: red; height: 30px; width: 70px; color: aliceblue; border-radius: 5px; ">Reset</button>
+                            </div>
+                        </form><!-- End Horizontal Form -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@* --------------------------------------------------------------------------------------- *@
+    
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="card">
+                    <div class="card-body">
+                        <a class="btn btn-success" asp-controller="Question" asp-action="ExportToExcel">
+                            downlode
+                        </a>
+                        <div>
+                            <a asp-area="" asp-controller="Question" asp-action="QuestionAdd" class="btn btn-primary float-end m-3">Add Question</a>
+                        </div>
+                        <h5 class="card-title">Question List</h5>
+                        <div class="table">
+                        <!-- Table with stripped rows -->
+                            <div style="overflow-x: auto; white-space: nowrap;">
+                        <table class="table datatable table-striped">
+                            <thead>
+                                <tr>
+                                       
+                                    <th >QuestionText </th>
+                                     
+                                    <th>QuestionLevel</th>
+                                    <th>OptionA </th>
+                                    <th>OptionB </th>
+                                    <th>OptionC </th>
+                                    <th>OptionD </th>
+                                    <th>CorrectOption </th>
+                                    <th>QuestionMarks </th>
+                                    
+                                    
+                                    <th>UserName</th>
+                                    
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                                <tbody>
+                                    @foreach (DataRow row in Model.Rows)
+                                    {
+
+                                        <tr>
+
+                                           
+                                            <td>@row["QuestionText"]</td>
+                                            
+                                            <td>@row["QuestionLevel"]</td>
+                                            <td>@row["OptionA"]</td>
+                                            <td>@row["OptionB"]</td>
+                                            <td>@row["OptionC"]</td>
+                                            <td>@row["OptionD"]</td>
+                                            <td>@row["CorrectOption"]</td>
+                                            <td>@row["QuestionMarks"]</td>
+                                            
+                                            <td>@row["UserName"]</td>
+                                            
+
+                                            <td>
+                                                <form method="post" asp-controller="Question" asp-action="QuestionDelete">
+                                                    <input type="hidden" name="QuestionID" value="@row["QuestionID"]" />
+                                                    <button onclick="return confirmDelete()" style="background-color:white; color:red; border: 2px solid red; padding: 5px 10px; border-radius: 5px; cursor: pointer; border-color:red">
+                                                        ✖ Delete
+                                                    </button>
+                                                    <a asp-controller="Question" asp-action="QuestionAdd" asp-route-QuestionID="@row["QuestionID"]" class="btn btn-danger">
+                                                        Edit
+                                                    </a>
+                                                </form>
+                                            </td>
+
+                                        </tr>
+                                    }
+                                </tbody>
+
+                        </table>
+                        <!-- End Table with stripped rows -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+       
+    </section>
+
+</main><!-- End #main -->
+
+@section Scripts {
+    <script>
+        function confirmDelete() {
+            return confirm("Are you sure you want to delete this User?");
+        }
+    </script>
+}

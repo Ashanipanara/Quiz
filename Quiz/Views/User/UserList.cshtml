@@ -1,0 +1,84 @@
+﻿@using System.Data
+<main id="main" class="main">
+
+    <div class="pagetitle">
+        <h1>User List</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Dashbord</a></li>
+                <li class="breadcrumb-item"><a asp-action="UserList" asp-controller="User">User List</a></li>
+                @* <li class="breadcrumb-item active">Data</li> *@
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+       
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="card">
+                    <div class="card-body">
+                         <div>
+                             <a asp-area="" asp-controller="User" asp-action="UserAdd" class="btn btn-primary float-end m-3">Add User</a> 
+                            @* @Html.ActionLink("ADD user", "User", "User") *@
+                            @* @* <p> *@ 
+                            @* @*     @Html ActionLink("'User''UserAdd'","UserAdd","User") *@ 
+                            @* @* </p> *@ 
+                        </div>
+                        
+                        <h5 class="card-title">User List</h5>
+                       
+
+                        <!-- Table with stripped rows -->
+                        <div class="table-responsive">
+                        <table class="table ">
+                            <thead>
+                                <tr>
+                                    <th>UserID</th>
+                                    <th>UserName </th>
+                                    <th>Password </th>
+                                    <th>Email </th>
+                                    <th>Mobile </th>
+                                    <th>IsActive </th>
+                                    <th>IsAdmin</th>
+                                    <th>Created</th>
+                                    <th>Modified</th>
+                                 </tr>                              
+                                 </thead>
+                           <tbody>
+                                        @foreach (DataRow row in Model.Rows)
+                                        {
+                                            <tr>
+                                            <td>@row["UserID"]</td>
+                                            <td>@row["UserName"]</td>
+                                            <td>@row["Password"]</td>
+                                            <td>@row["Email"]</td>
+                                            <td>@row["Mobile"]</td>
+                                            <td>@row["IsActive"]</td>
+                                            <td>@row["IsAdmin"]</td>
+                                            <td>@row["Created"]</td>
+                                              <td>@row["MODIFIED"]</td>
+                                                @* <td>@row["MODIFIED"]</td> *@
+
+                                            </tr>
+                                        }
+                                    </tbody>
+                        
+                        </table>
+                        <!-- End Table with stripped rows -->
+
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    @* <a href="@Url.Action("UserList","User)">OperatingSystem</a> *@
+
+
+</main><!-- End #main -->
+
+
+
+
