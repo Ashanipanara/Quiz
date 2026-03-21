@@ -5,6 +5,7 @@ using Quiz.Models;
 
 namespace Quiz.Controllers
 {
+    [CheckAccess]
     public class QuestionLevelController : Controller
     {
 
@@ -22,7 +23,7 @@ namespace Quiz.Controllers
             SqlCommand command = connection.CreateCommand();
             command.CommandType = CommandType.StoredProcedure;
             command.CommandText = "PR_MST_QuestionLevel_SelectAll";
-            //command.Parameters.AddWithValue("@UserID", CommonVariable.UserID());
+            command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
             SqlDataReader reader = command.ExecuteReader();
             DataTable table = new DataTable();
             table.Load(reader);
@@ -41,7 +42,7 @@ namespace Quiz.Controllers
                     command.CommandType = CommandType.StoredProcedure;
                     command.CommandText = "PR_MST_QuestionLevel_Delete";
                     command.Parameters.Add("@QuestionLevelID", SqlDbType.Int).Value = QuestionLevelID;
-                    command.Parameters.Add("@UserID", SqlDbType.Int).Value = CommonVariable.UserID();
+                    command.Parameters.Add("@UserID", SqlDbType.Int).Value = CommonVariable.UserID() ?? 0;
 
 
 
@@ -76,7 +77,7 @@ namespace Quiz.Controllers
             command.CommandType = CommandType.StoredProcedure;
             command.CommandText = "[PR_MST_QuestionLevel_SelectbyID]";
             command.Parameters.AddWithValue("@QuestionLevelID", QuestionLevelID);
-           command.Parameters.AddWithValue("@UserID", CommonVariable.UserID());
+           command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
             SqlDataReader reader = command.ExecuteReader();
             DataTable table = new DataTable();
             table.Load(reader);
@@ -84,6 +85,7 @@ namespace Quiz.Controllers
 
             foreach (DataRow dataRow in table.Rows)
             {
+                model.QuestionLevelID = Convert.ToInt32(dataRow["QuestionLevelID"]);
                 model.QuestionLevel = dataRow["QuestionLevel"].ToString();
                 model.UserID = Convert.ToInt32(dataRow["UserID"]);
 
@@ -91,8 +93,28 @@ namespace Quiz.Controllers
             return View(model);
            
         }
+
+        public IActionResult QuestionLevelDetails(int QuestionLevelID)
+        {
+            string connectionString = this.configuration.GetConnectionString("ConnectionString");
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                SqlCommand command = connection.CreateCommand();
+                command.CommandType = CommandType.StoredProcedure;
+                command.CommandText = "[PR_MST_QuestionLevel_SelectbyID]";
+                command.Parameters.AddWithValue("@QuestionLevelID", QuestionLevelID);
+                command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
+                SqlDataReader reader = command.ExecuteReader();
+                DataTable table = new DataTable();
+                table.Load(reader);
+                return View(table);
+            }
+        }
+        [HttpPost]
         public IActionResult QuestionLevelAddEdit(Mquestionlevel model)
         {
+            ModelState.Remove("UserID");
             if (ModelState.IsValid)
             {
                 string connectionString = this.configuration.GetConnectionString("ConnectionString");
@@ -115,11 +137,12 @@ namespace Quiz.Controllers
 
                 //command.Parameters.Add("@UserID", SqlDbType.VarChar).Value = model.UserID;
                 // command.Parameters.AddWithValue("@UserID", CommonVariable.UserID());
-                command.Parameters.Add("@UserID", SqlDbType.Int).Value = CommonVariable.UserID();
+                command.Parameters.Add("@UserID", SqlDbType.Int).Value = CommonVariable.UserID() ?? 0;
                 command.ExecuteNonQuery();
                 return RedirectToAction("QuestionLevelList");
             }
 
+            UserDropDown();
             return View("QuestionLevelAdd", model);
         }
         public void UserDropDown()
@@ -130,7 +153,6 @@ namespace Quiz.Controllers
             SqlCommand command2 = connection.CreateCommand();
             command2.CommandType = System.Data.CommandType.StoredProcedure;
             command2.CommandText = "PR_MST_User_Dropdown";
-            //command2.Parameters.Add("@UserID", SqlDbType.Int).Value = CommonVariable.UserID();
             SqlDataReader reader2 = command2.ExecuteReader();
             DataTable dataTable2 = new DataTable();
             dataTable2.Load(reader2);

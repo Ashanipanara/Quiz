@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Quiz.Controllers
 {
+    [CheckAccess]
     public class UserController : Controller
     {
         private IConfiguration configuration;

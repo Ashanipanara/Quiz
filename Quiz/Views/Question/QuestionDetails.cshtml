@@ -1,0 +1,52 @@
+@using System.Data
+@model DataTable
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Question Details</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="QuestionList" asp-controller="Question">Question List</a></li>
+                <li class="breadcrumb-item active">Question Details</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Question Details</h5>
+
+                        @if (Model != null && Model.Rows.Count > 0)
+                        {
+                            var row = Model.Rows[0];
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr><th>Question ID</th><td>@row["QuestionID"]</td></tr>
+                                    <tr><th>Question Text</th><td>@row["QuestionText"]</td></tr>
+                                    <tr><th>Question Level</th><td>@row["QuestionLevel"]</td></tr>
+                                    <tr><th>Option A</th><td>@row["OptionA"]</td></tr>
+                                    <tr><th>Option B</th><td>@row["OptionB"]</td></tr>
+                                    <tr><th>Option C</th><td>@row["OptionC"]</td></tr>
+                                    <tr><th>Option D</th><td>@row["OptionD"]</td></tr>
+                                    <tr><th>Correct Option</th><td>@row["CorrectOption"]</td></tr>
+                                    <tr><th>Question Marks</th><td>@row["QuestionMarks"]</td></tr>
+                                    <tr><th>User Name</th><td>@row["UserName"]</td></tr>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-danger">No question details found.</p>
+                        }
+
+                        <a asp-action="QuestionList" asp-controller="Question" class="btn btn-secondary btn-sm">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

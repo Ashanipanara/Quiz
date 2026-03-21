@@ -5,6 +5,7 @@ using Quiz.Models;
 
 namespace Quiz.Controllers
 {
+    [CheckAccess]
     public class QuizController : Controller
     {
         private IConfiguration configuration;
@@ -21,7 +22,7 @@ namespace Quiz.Controllers
             SqlCommand command = connection.CreateCommand();
             command.CommandType = CommandType.StoredProcedure;
             command.CommandText = "PR_MST_Quiz_SelectAll";
-            //command.Parameters.AddWithValue("@UserID", CommonVariable.UserID());
+            command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
             SqlDataReader reader = command.ExecuteReader();
             DataTable table = new DataTable();
             table.Load(reader);
@@ -74,7 +75,7 @@ namespace Quiz.Controllers
             command.CommandType = CommandType.StoredProcedure;
             command.CommandText = "PR_MST_Quiz_SelectbyID";
             command.Parameters.AddWithValue("@QuizID", QuizID);
-            command.Parameters.AddWithValue("@UserID", CommonVariable.UserID());
+            command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
             SqlDataReader reader = command.ExecuteReader();
             DataTable table = new DataTable();
             table.Load(reader);
@@ -82,6 +83,7 @@ namespace Quiz.Controllers
 
             foreach (DataRow dataRow in table.Rows)
             {
+                model.QuizID = Convert.ToInt32(dataRow["QuizID"]);
                 model.QuizName = dataRow["QuizName"].ToString();
                 model.TotalQuestions = Convert.ToInt32(dataRow["TotalQuestions"]);
                 model.QuizDate = Convert.ToDateTime(dataRow["QuizDate"]);
@@ -91,6 +93,25 @@ namespace Quiz.Controllers
             }
             return View(model);
         }
+
+        public IActionResult QuizDetails(int QuizID)
+        {
+            string connectionString = this.configuration.GetConnectionString("ConnectionString");
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                SqlCommand command = connection.CreateCommand();
+                command.CommandType = CommandType.StoredProcedure;
+                command.CommandText = "PR_MST_Quiz_SelectbyID";
+                command.Parameters.AddWithValue("@QuizID", QuizID);
+                command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
+                SqlDataReader reader = command.ExecuteReader();
+                DataTable table = new DataTable();
+                table.Load(reader);
+                return View(table);
+            }
+        }
+        [HttpPost]
         public IActionResult QuizAddEdit(Mquiz model)
         {
             ModelState.Remove("UserName");
@@ -116,11 +137,12 @@ namespace Quiz.Controllers
                 command.Parameters.Add("@TotalQuestions", SqlDbType.VarChar).Value = model.TotalQuestions;
                 command.Parameters.Add("@QuizDate", SqlDbType.DateTime).Value = model.QuizDate;
                 //command.Parameters.Add("@UserID", SqlDbType.Int).Value = model.UserID;
-                command.Parameters.AddWithValue("@UserID", CommonVariable.UserID());
+                command.Parameters.AddWithValue("@UserID", CommonVariable.UserID() ?? 0);
                 command.ExecuteNonQuery();
                 return RedirectToAction("QuizList");
             }
 
+            UserDropDown();
             return View("QuizAdd", model);
         }
         public void UserDropDown()
@@ -131,7 +153,6 @@ namespace Quiz.Controllers
             SqlCommand command2 = connection.CreateCommand();
             command2.CommandType = System.Data.CommandType.StoredProcedure;
             command2.CommandText = "PR_MST_User_Dropdown";
-            //command2.Parameters.Add("@UserID", SqlDbType.Int).Value = CommonVariable.UserID();
             SqlDataReader reader2 = command2.ExecuteReader();
             DataTable dataTable2 = new DataTable();
             dataTable2.Load(reader2);

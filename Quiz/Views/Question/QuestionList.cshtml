@@ -54,9 +54,9 @@
 
                                 
                             </div>
-                            <div class="button-group">
-                                <button type="submit" style="background-color: #218838; border: #218838; height: 30px; width: 70px; color: aliceblue; border-radius: 5px;">Search</button>
-                                <button type="button" style="background-color:red; border: red; height: 30px; width: 70px; color: aliceblue; border-radius: 5px; ">Reset</button>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-success btn-sm">Search</button>
+                                <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                             </div>
                         </form><!-- End Horizontal Form -->
                     </div>
@@ -123,14 +123,11 @@
                                             
 
                                             <td>
-                                                <form method="post" asp-controller="Question" asp-action="QuestionDelete">
+                                                <form method="post" asp-controller="Question" asp-action="QuestionDelete" class="d-flex gap-2">
                                                     <input type="hidden" name="QuestionID" value="@row["QuestionID"]" />
-                                                    <button onclick="return confirmDelete()" style="background-color:white; color:red; border: 2px solid red; padding: 5px 10px; border-radius: 5px; cursor: pointer; border-color:red">
-                                                        ✖ Delete
-                                                    </button>
-                                                    <a asp-controller="Question" asp-action="QuestionAdd" asp-route-QuestionID="@row["QuestionID"]" class="btn btn-danger">
-                                                        Edit
-                                                    </a>
+                                                    <a asp-controller="Question" asp-action="QuestionDetails" asp-route-QuestionID="@row["QuestionID"]" class="btn btn-outline-info btn-sm">Details</a>
+                                                    <a asp-controller="Question" asp-action="QuestionAdd" asp-route-QuestionID="@row["QuestionID"]" class="btn btn-outline-primary btn-sm">Edit</a>
+                                                    <button type="submit" onclick="return confirmDelete()" class="btn btn-outline-danger btn-sm">Delete</button>
                                                 </form>
                                             </td>
 

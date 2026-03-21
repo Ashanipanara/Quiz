@@ -27,25 +27,16 @@
 
                 <div class="card">
                     <div class="card-body">
-                        <a class="btn btn-success" asp-controller="City" asp-action="ExportToExcel1">
-                            downlode
-                        </a>
                         <div>
                             <a asp-area="" asp-controller="QuestionLevel" asp-action="QuestionLevelAdd" class="btn btn-primary float-end m-3">Add Question Level</a>
                         </div>
                         <h5 class="card-title">Question Level List</h5>
 
                         <!-- Table with stripped rows -->
-                        <table class="table datatable">
+                        <div class="table-responsive">
+                        <table class="table datatable table-striped align-middle">
                             <thead>
                                 <tr>
-                                    
-                                       <th>
-                                        <div>
-                                            <label>
-                                         <input type="checkbox" size="10">
-                                            </label>
-                                        </div>
                                     <th>QuestionLevelID</th>
                                    <th>QuestionLevel </th>
                                    <th>UserID</th>
@@ -63,16 +54,6 @@
                                         {
 
                                             <tr>
-                                             <td> 
-                                             <div> 
-                                                 <label> 
-
-
-                                                      <input type="checkbox" size="5"> 
-                                                   </label> 
-                                           </div> 
-                                            </td>
-
                                                 <td>@row["QuestionLevelID"]</td>
                                         <td>@row["QuestionLevel"]</td>
                                        
@@ -84,14 +65,11 @@
                                          <td>@row["Modified"]</td>  
                                               
                                         <td>
-                                            <form method="post" asp-controller="QuestionLevel" asp-action="QuestionLevelDelete">
+                                            <form method="post" asp-controller="QuestionLevel" asp-action="QuestionLevelDelete" class="d-flex gap-2">
                                                 <input type="hidden" name="QuestionLevelID" value="@row["QuestionLevelID"]" />
-                                                <button onclick="return confirmDelete()" style="background-color:white; color:red; border: 2px solid red; padding: 5px 10px; border-radius: 5px; cursor: pointer; border-color:red">
-                                                    ✖ Delete
-                                                </button>
-                                                <a asp-controller="QuestionLevel" asp-action="QuestionLevelAdd" asp-route-QuestionLevelID="@row["QuestionLevelID"]" class="btn btn-danger">
-                                                    Edit
-                                                </a>
+                                                <a asp-controller="QuestionLevel" asp-action="QuestionLevelDetails" asp-route-QuestionLevelID="@row["QuestionLevelID"]" class="btn btn-outline-info btn-sm">Details</a>
+                                                <a asp-controller="QuestionLevel" asp-action="QuestionLevelAdd" asp-route-QuestionLevelID="@row["QuestionLevelID"]" class="btn btn-outline-primary btn-sm">Edit</a>
+                                                <button type="submit" onclick="return confirmDelete()" class="btn btn-outline-danger btn-sm">Delete</button>
                                             </form>
                                         </td>
 
@@ -99,6 +77,7 @@
                                         }
                                     </tbody>
                         </table>
+                        </div>
                         <!-- End Table with stripped rows -->
 
                     </div>

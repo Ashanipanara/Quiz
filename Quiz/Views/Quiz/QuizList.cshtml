@@ -54,9 +54,9 @@
 
                                 </div>
                             </div>
-                            <div class="button-group">
-                                <button type="submit" style="background-color: #218838; border: #218838; height: 30px; width: 70px; color: aliceblue; border-radius: 5px;">Search</button>
-                                <button type="button" style="background-color:red; border: red; height: 30px; width: 70px; color: aliceblue; border-radius: 5px; ">Reset</button>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-success btn-sm">Search</button>
+                                <button type="reset" class="btn btn-danger btn-sm">Reset</button>
                             </div>
                         </form><!-- End Horizontal Form -->
                     </div>
@@ -78,8 +78,8 @@
                      </div>
                      <h5 class="card-title">Quiz List</h5>
                      
-                     <!-- Table with stripped rows -->
-                     <table class="table datatable table-striped">
+                     <div class="table-responsive">
+                     <table class="table datatable table-striped align-middle">
                          <thead>
                              <tr>
                                     <th>QuizID</th>
@@ -107,14 +107,11 @@
                                         <td>@row["Created"]</td>
                                         <td>@row["Modified"]</td>
                                         <td>
-                                            <form method="post" asp-controller="Quiz" asp-action="QuizDelete">
+                                            <form method="post" asp-controller="Quiz" asp-action="QuizDelete" class="d-flex gap-2">
                                                 <input type="hidden" name="QuizID" value="@row["QuizID"]" />
-                                                <button onclick="return confirmDelete()" style="background-color:white; color:red; border: 1px solid red; padding: 5px 10px; border-radius: 5px; cursor: pointer; border-color:red">
-                                                    ✖ Delete 
-                                                 </button>
-                                                <a asp-controller="Quiz" asp-action="QuizAdd" asp-route-QuizID="@row["QuizID"]" class="btn btn-danger">
-                                                    Edit
-                                                </a>
+                                                <a asp-controller="Quiz" asp-action="QuizDetails" asp-route-QuizID="@row["QuizID"]" class="btn btn-outline-info btn-sm">Details</a>
+                                                <a asp-controller="Quiz" asp-action="QuizAdd" asp-route-QuizID="@row["QuizID"]" class="btn btn-outline-primary btn-sm">Edit</a>
+                                                <button type="submit" onclick="return confirmDelete()" class="btn btn-outline-danger btn-sm">Delete</button>
                                             </form>
                                         </td>
 
@@ -123,6 +120,7 @@
                                     </tbody>
                         
                      </table>
+                     </div>
 
                  </div>
              </div>

@@ -20,7 +20,7 @@
                         <h5 class="card-title">Add Question Level</h5>
 
                         <!-- Horizontal Form -->
-                        <form asp-action="QuestionLevelAddEdit" asp-controller="QuestionLevel">
+                        <form asp-action="QuestionLevelAddEdit" asp-controller="QuestionLevel" method="post">
                             <input type="hidden" asp-for="QuestionLevelID" />
                             <div class="row mb-3">
                                 <label for="QuestionLevel" class="col-sm-2 col-form-label"><span style="color: red;">*</span>QuestionLevel</label>

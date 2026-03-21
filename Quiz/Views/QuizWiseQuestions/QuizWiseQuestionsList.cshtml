@@ -108,18 +108,14 @@
                                        @* <td>@row["Modified"]</td>  *@
 
                                         <td>
-                                            <form method="post" asp-controller="QuizWiseQuestions" asp-action="QuizWiseQuestionsDelete">
+                                            <form method="post" asp-controller="QuizWiseQuestions" asp-action="QuizWiseQuestionsDelete" class="d-flex gap-2">
                                                 <input type="hidden" name="QuizWiseQuestionsID" value="@row["QuizWiseQuestionsID"]" />
-                                                <button style="background-color:white; color:red; border: 2px solid red; padding: 5px 10px; border-radius: 5px; cursor: pointer; border-color:red">
-                                                    ✖ Delete
-                                                </button>
+                                                <button type="submit" onclick="return confirmDelete()" class="btn btn-outline-danger btn-sm">Delete</button>
                                            
-                                                <a class="btn btn-outline-info" asp-action="Details" asp-controller="QuizWiseQuestions" asp-route-QuizID="@row["QuizID"]"><i class="bi bi-info-circle"></i>Details</a>
+                                                <a class="btn btn-outline-info btn-sm" asp-action="Details" asp-controller="QuizWiseQuestions" asp-route-QuizID="@row["QuizID"]">Details</a>
 
                                          
-                                                    <a asp-controller="QuizWiseQuestions" asp-action="QuizWiseQuestionsAdd" asp-route-QuizWiseQuestionsID="@row["QuizWiseQuestionsID"]" class="btn btn-danger">
-                                                        Edit
-                                                    </a>
+                                                    <a asp-controller="QuizWiseQuestions" asp-action="QuizWiseQuestionsAdd" asp-route-QuizWiseQuestionsID="@row["QuizWiseQuestionsID"]" class="btn btn-outline-primary btn-sm">Edit</a>
                                                 </form>
                                         </td>
 
@@ -137,3 +133,11 @@
              
  </section>
 </main><!-- End #main -->
+
+@section Scripts {
+    <script>
+        function confirmDelete() {
+            return confirm("Are you sure you want to delete this record?");
+        }
+    </script>
+}

@@ -1,0 +1,47 @@
+@using System.Data
+@model DataTable
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Quiz Details</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="QuizList" asp-controller="Quiz">Quiz List</a></li>
+                <li class="breadcrumb-item active">Quiz Details</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Quiz Details</h5>
+
+                        @if (Model != null && Model.Rows.Count > 0)
+                        {
+                            var row = Model.Rows[0];
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr><th>Quiz ID</th><td>@row["QuizID"]</td></tr>
+                                    <tr><th>Quiz Name</th><td>@row["QuizName"]</td></tr>
+                                    <tr><th>Total Questions</th><td>@row["TotalQuestions"]</td></tr>
+                                    <tr><th>Quiz Date</th><td>@row["QuizDate"]</td></tr>
+                                    <tr><th>User Name</th><td>@row["UserName"]</td></tr>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-danger">No quiz details found.</p>
+                        }
+
+                        <a asp-action="QuizList" asp-controller="Quiz" class="btn btn-secondary btn-sm">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
